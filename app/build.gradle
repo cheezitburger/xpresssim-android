@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.fro.xpresssim'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.fro.xpresssim'
+        minSdk 29
+        targetSdk 34
+        versionCode 24
+        versionName '0.22'
+    }
+    signingConfigs {
+        fixed {
+            storeFile file('xs.keystore')
+            storePassword 'xpresssim'
+            keyAlias 'xs'
+            keyPassword 'xpresssim'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixed
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
